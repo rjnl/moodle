@@ -167,6 +167,7 @@ class forums {
                                         'capabilities' => new schema_object(
                                             content: [
                                                 'create' => new scalar_type(param::BOOL),
+                                                'selfenrol' => new scalar_type(param::BOOL),
                                                 'subscribe' => new scalar_type(param::BOOL),
                                                 'grade' => new scalar_type(param::BOOL),
                                             ],
@@ -208,6 +209,7 @@ class forums {
                                     ],
                                     'capabilities' => [
                                         'create' => true,
+                                        'selfenrol' => false,
                                         'subscribe' => true,
                                         'grade' => false,
                                     ],
@@ -330,10 +332,9 @@ class forums {
                 $perpage,
             );
             if ($discussions) {
-                // TODO MDL-90421 The builder sets state.sortorder from the user's saved sort preference, not from the
-                // requested sort, so it can disagree with sortOrder and sortDirection.
                 $builder = container::get_builder_factory()->get_exported_discussion_summaries_builder();
                 $exported = $builder->build($USER, $forum, $discussions);
+                unset($exported['state']['sortorder']);
             }
         }
 
@@ -349,7 +350,7 @@ class forums {
                     'userstate' => $forumexport->userstate,
                     'capabilities' => array_intersect_key(
                         $forumexport->capabilities,
-                        array_flip(['create', 'subscribe', 'grade']),
+                        array_flip(['create', 'selfenrol', 'subscribe', 'grade']),
                     ),
                     'urls' => array_intersect_key($forumexport->urls, array_flip(['create'])),
                 ],
