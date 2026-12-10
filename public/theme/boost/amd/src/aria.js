@@ -178,6 +178,11 @@ const dropdownFix = () => {
         }
     });
 
+    // Items that can take focus right now. The menu is open when a key is pressed in it, so skip items hidden
+    // by their own state (such as the "Unmute" item of a muted conversation) and disabled controls, as
+    // Bootstrap's own arrow key handling does. Focusing either would do nothing and leave focus stuck.
+    const isNavigable = item => item.getClientRects().length > 0 && !item.matches(':disabled');
+
     // The item a navigation key moves focus to within a menu, wrapping at the ends, or null.
     const getNavigationTarget = (key, menuItems, current) => {
         const index = menuItems.indexOf(current);
@@ -244,8 +249,11 @@ const dropdownFix = () => {
             handleMenuButton(e);
         }
 
-        // Action menu subpanels (core/local/action_menu/subpanel) handle their own keys.
-        if (!e.target.matches('[role="menu"] [role="menuitem"]') || e.target.closest('.dropdown-subpanel')) {
+        // Bootstrap dropdown menus are ours. Other widgets use role="menu" too (TinyMCE, tool_lp's menubar) and
+        // handle their own arrow and submenu keys, and action menu subpanels (core/local/action_menu/subpanel)
+        // handle all of theirs. Home and End are handled nowhere else, so they keep working in every other menu.
+        const handlesKey = e.target.closest('.dropdown-menu') || ['Home', 'End'].includes(e.key);
+        if (!e.target.matches('[role="menu"] [role="menuitem"]') || e.target.closest('.dropdown-subpanel') || !handlesKey) {
             return;
         }
 
@@ -254,7 +262,7 @@ const dropdownFix = () => {
             return;
         }
 
-        const next = getNavigationTarget(e.key, getMenuItems(menu), e.target);
+        const next = getNavigationTarget(e.key, getMenuItems(menu).filter(isNavigable), e.target);
         if (next) {
             e.preventDefault();
             if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
