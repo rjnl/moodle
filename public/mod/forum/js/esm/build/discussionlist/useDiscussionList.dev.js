@@ -34,8 +34,7 @@ const PAGE_RESETTING_FIELDS = ["sortOrder", "perPage", "groupId"];
 const useDiscussionList = /* @__PURE__ */ __name((forumId, initialQuery = {}) => {
   const [query, setQueryState] = useState(initialQuery);
   const [data, setData] = useState(null);
-  const [error, setError] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [settled, setSettled] = useState(null);
   const [reloadCount, setReloadCount] = useState(0);
   const {
     sortOrder,
@@ -43,10 +42,10 @@ const useDiscussionList = /* @__PURE__ */ __name((forumId, initialQuery = {}) =>
     perPage,
     groupId
   } = query;
+  const requestKey = JSON.stringify([forumId, sortOrder, page, perPage, groupId, reloadCount]);
   useEffect(() => {
     let cancelled = false;
     const load = /* @__PURE__ */ __name(async () => {
-      setIsLoading(true);
       try {
         const response = await getDiscussionList({
           forumId,
@@ -57,22 +56,19 @@ const useDiscussionList = /* @__PURE__ */ __name((forumId, initialQuery = {}) =>
         });
         if (!cancelled) {
           setData(response);
-          setError(null);
+          setSettled({ key: requestKey, error: null });
         }
       } catch (error_) {
         if (!cancelled) {
-          setError(error_);
+          setSettled({ key: requestKey, error: error_ });
         }
-      }
-      if (!cancelled) {
-        setIsLoading(false);
       }
     }, "load");
     void load();
     return () => {
       cancelled = true;
     };
-  }, [forumId, sortOrder, page, perPage, groupId, reloadCount]);
+  }, [forumId, sortOrder, page, perPage, groupId, reloadCount, requestKey]);
   const setQuery = useCallback((changes) => {
     setQueryState((previous) => {
       const next = { ...previous, ...changes };
@@ -90,8 +86,8 @@ const useDiscussionList = /* @__PURE__ */ __name((forumId, initialQuery = {}) =>
     query,
     setQuery,
     reload,
-    isLoading,
-    error,
+    isLoading: settled?.key !== requestKey,
+    error: settled?.key === requestKey ? settled.error : null,
     items: data?.summaries ?? [],
     data
   };

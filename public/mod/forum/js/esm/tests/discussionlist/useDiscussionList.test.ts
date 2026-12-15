@@ -108,6 +108,26 @@ describe('useDiscussionList', () => {
             expect(result.current.data).toBe(response);
         });
 
+        it('is loading in every render that has the new query, including the one before the request starts', async() => {
+            mockGetDiscussionList.mockResolvedValueOnce(makeResponse([1]));
+            mockGetDiscussionList.mockReturnValueOnce(deferred().promise);
+            const renders: {sortOrder?: number; isLoading: boolean}[] = [];
+
+            const {result} = renderHook(() => {
+                const hook = useDiscussionList(7, {sortOrder: 1});
+                renders.push({sortOrder: hook.query.sortOrder, isLoading: hook.isLoading});
+                return hook;
+            });
+            await waitFor(() => expect(result.current.isLoading).toBe(false));
+            const before = renders.length;
+
+            act(() => result.current.setQuery({sortOrder: 5}));
+
+            const after = renders.slice(before);
+            expect(after.length).toBeGreaterThan(0);
+            expect(after.every(render => render.sortOrder === 5 && render.isLoading)).toBe(true);
+        });
+
         it('exposes the query it is showing', async() => {
             mockGetDiscussionList.mockResolvedValue(makeResponse([]));
 
@@ -164,6 +184,42 @@ describe('useDiscussionList', () => {
 
             expect(result.current.error).toBeNull();
             expect(ids(result.current.items)).toEqual([21]);
+        });
+
+        it('clears the error as soon as a reload starts, and shows it again if the reload fails', async() => {
+            const retry = deferred();
+            mockGetDiscussionList.mockRejectedValueOnce({ok: false, status: 500} as Response);
+            mockGetDiscussionList.mockReturnValueOnce(retry.promise);
+
+            const {result} = renderHook(() => useDiscussionList(7));
+            await waitFor(() => expect(result.current.error).not.toBeNull());
+
+            act(() => result.current.reload());
+
+            expect(result.current.isLoading).toBe(true);
+            expect(result.current.error).toBeNull();
+
+            const failure = {ok: false, status: 503} as Response;
+            await act(async() => {
+                retry.reject(failure);
+            });
+
+            expect(result.current.isLoading).toBe(false);
+            expect(result.current.error).toBe(failure);
+        });
+
+        it('clears the error as soon as the query changes', async() => {
+            const next = deferred();
+            mockGetDiscussionList.mockRejectedValueOnce({ok: false, status: 500} as Response);
+            mockGetDiscussionList.mockReturnValueOnce(next.promise);
+
+            const {result} = renderHook(() => useDiscussionList(7));
+            await waitFor(() => expect(result.current.error).not.toBeNull());
+
+            act(() => result.current.setQuery({sortOrder: 3}));
+
+            expect(result.current.isLoading).toBe(true);
+            expect(result.current.error).toBeNull();
         });
     });
 
@@ -228,6 +284,31 @@ describe('useDiscussionList', () => {
             expect(mockGetDiscussionList).toHaveBeenCalledTimes(2);
             expect(mockGetDiscussionList).toHaveBeenLastCalledWith(expect.objectContaining({forumId: 8}));
             await waitFor(() => expect(result.current.isLoading).toBe(false));
+        });
+
+        it('keeps the items and the page of the old forum while the new forum loads', async() => {
+            const second = deferred();
+            mockGetDiscussionList.mockResolvedValueOnce(makeResponse([1]));
+            mockGetDiscussionList.mockReturnValueOnce(second.promise);
+
+            const {result, rerender} = renderHook(
+                ({forumId}) => useDiscussionList(forumId, {page: 2}),
+                {initialProps: {forumId: 7}},
+            );
+            await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+            rerender({forumId: 8});
+
+            expect(result.current.isLoading).toBe(true);
+            expect(ids(result.current.items)).toEqual([1]);
+            expect(mockGetDiscussionList).toHaveBeenLastCalledWith(expect.objectContaining({forumId: 8, page: 2}));
+
+            await act(async() => {
+                second.resolve(makeResponse([80]));
+            });
+
+            expect(result.current.isLoading).toBe(false);
+            expect(ids(result.current.items)).toEqual([80]);
         });
     });
 

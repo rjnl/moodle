@@ -94,9 +94,13 @@ export type UseDiscussionListResult = {
      * The old items stay on screen while it loads, and a request still in flight is ignored.
      */
     reload: () => void;
-    /** Whether the list for the current query is still loading. */
+    /** Whether the list for the current query is still loading. It is true from the render that has the new query. */
     isLoading: boolean;
-    /** Why the last request failed: the failed Response, or an Error for a network failure. Null if it did not fail. */
+    /**
+     * Why the request for the current query failed: the failed Response, or an Error for a network failure.
+     *
+     * Null while that request is loading and when it did not fail, so a retry never shows the old error.
+     */
     error: Response | Error | null;
     /** The discussion summaries of the last successful response, kept on screen while the next query loads. */
     items: DiscussionSummary[];
@@ -112,6 +116,10 @@ const PAGE_RESETTING_FIELDS = ['sortOrder', 'perPage', 'groupId'] as const;
  *
  * A response to an older query or an older reload is ignored, so a slow request can never replace a newer list.
  *
+ * The forum id is expected to stay the same for the life of the hook. If it changes, the list of the new forum is loaded
+ * with the same query, and the items of the old forum stay in the result until it arrives. Key the component that uses
+ * the hook by the forum id to start from an empty list instead.
+ *
  * @param forumId The forum instance id.
  * @param initialQuery The query to load first. Later changes go through setQuery.
  * @returns The query, the result and the state of the request.
@@ -119,8 +127,8 @@ const PAGE_RESETTING_FIELDS = ['sortOrder', 'perPage', 'groupId'] as const;
 export const useDiscussionList = (forumId: number, initialQuery: DiscussionListQuery = {}): UseDiscussionListResult => {
     const [query, setQueryState] = useState<DiscussionListQuery>(initialQuery);
     const [data, setData] = useState<DiscussionListResponse | null>(null);
-    const [error, setError] = useState<Response | Error | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
+    // Which request settled last, and how: the key of the request and the error it ended with, if any.
+    const [settled, setSettled] = useState<{key: string; error: Response | Error | null} | null>(null);
     // Counts the calls of reload, so that the effect runs again for the same query.
     const [reloadCount, setReloadCount] = useState(0);
 
@@ -131,12 +139,15 @@ export const useDiscussionList = (forumId: number, initialQuery: DiscussionListQ
         groupId,
     } = query;
 
+    // Identifies the request the current query, forum and reload count ask for. Deriving isLoading and error from it
+    // means they are never out of step with the query, even in the render before the effect starts the request.
+    const requestKey = JSON.stringify([forumId, sortOrder, page, perPage, groupId, reloadCount]);
+
     useEffect(() => {
         // Set by the cleanup when the query, the forum or the component changes while this request is in flight.
         let cancelled = false;
 
         const load = async () => {
-            setIsLoading(true);
             try {
                 const response = await getDiscussionList({
                     forumId,
@@ -147,16 +158,12 @@ export const useDiscussionList = (forumId: number, initialQuery: DiscussionListQ
                 });
                 if (!cancelled) {
                     setData(response);
-                    setError(null);
+                    setSettled({key: requestKey, error: null});
                 }
             } catch (error_: unknown) {
                 if (!cancelled) {
-                    setError(error_ as Response | Error);
+                    setSettled({key: requestKey, error: error_ as Response | Error});
                 }
-            }
-
-            if (!cancelled) {
-                setIsLoading(false);
             }
         };
 
@@ -165,7 +172,7 @@ export const useDiscussionList = (forumId: number, initialQuery: DiscussionListQ
         return () => {
             cancelled = true;
         };
-    }, [forumId, sortOrder, page, perPage, groupId, reloadCount]);
+    }, [forumId, sortOrder, page, perPage, groupId, reloadCount, requestKey]);
 
     const setQuery = useCallback((changes: Partial<DiscussionListQuery>) => {
         setQueryState(previous => {
@@ -187,8 +194,8 @@ export const useDiscussionList = (forumId: number, initialQuery: DiscussionListQ
         query,
         setQuery,
         reload,
-        isLoading,
-        error,
+        isLoading: settled?.key !== requestKey,
+        error: settled?.key === requestKey ? settled.error : null,
         items: data?.summaries ?? [],
         data,
     };
