@@ -16,7 +16,7 @@ Feature: Forum subscription toggle in the forum action bar
       | student1 | C1     | student |
 
   @javascript
-  Scenario: The subscription toggle is shown unchecked when a user is not subscribed to an optional forum
+  Scenario: The subscription toggle offers to subscribe when a user is not subscribed to an optional forum
     Given the following "activity" exists:
       | activity       | forum           |
       | course         | C1              |
@@ -25,11 +25,11 @@ Feature: Forum subscription toggle in the forum action bar
       | type           | general         |
       | forcesubscribe | 0               |
     When I am on the "Test forum name" "forum activity" page logged in as student1
-    Then "Subscribe to forum" "field" should exist
-    And the field "Subscribe to forum" matches value "0"
+    Then "Subscribe to forum" "button" should exist
+    And I can subscribe to this forum
 
   @javascript
-  Scenario: The subscription toggle is shown checked when a user is auto-subscribed to a forum
+  Scenario: The subscription toggle shows the subscription when a user is auto-subscribed to a forum
     Given the following "activity" exists:
       | activity       | forum           |
       | course         | C1              |
@@ -38,8 +38,8 @@ Feature: Forum subscription toggle in the forum action bar
       | type           | general         |
       | forcesubscribe | 2               |
     When I am on the "Test forum name" "forum activity" page logged in as student1
-    Then "Subscribe to forum" "field" should exist
-    And the field "Subscribe to forum" matches value "1"
+    Then "Subscribed to forum" "button" should exist
+    And I can unsubscribe from this forum
 
   Scenario: The subscription toggle is not shown when subscriptions are forced
     Given the following "activity" exists:
@@ -50,7 +50,7 @@ Feature: Forum subscription toggle in the forum action bar
       | type           | general         |
       | forcesubscribe | 1               |
     When I am on the "Test forum name" "forum activity" page logged in as student1
-    Then "Subscribe to forum" "field" should not exist
+    Then "Subscribed to forum" "button" should not exist
 
   Scenario: The subscription toggle is not shown when subscriptions are disabled
     Given the following "activity" exists:
@@ -61,7 +61,7 @@ Feature: Forum subscription toggle in the forum action bar
       | type           | general         |
       | forcesubscribe | 3               |
     When I am on the "Test forum name" "forum activity" page logged in as student1
-    Then "Subscribe to forum" "field" should not exist
+    Then "Subscribe to forum" "button" should not exist
 
   @javascript
   Scenario: Subscribing via the forum action bar toggle shows a visible toast notification
@@ -73,7 +73,7 @@ Feature: Forum subscription toggle in the forum action bar
       | type           | general         |
       | forcesubscribe | 0               |
     When I am on the "Test forum name" "forum activity" page logged in as student1
-    And I click on "Subscribe to forum" "field"
+    And I subscribe to this forum
     Then I should see "You will be notified of new posts in the forum 'Test forum name'."
 
   @javascript
@@ -86,7 +86,7 @@ Feature: Forum subscription toggle in the forum action bar
       | type           | general         |
       | forcesubscribe | 2               |
     When I am on the "Test forum name" "forum activity" page logged in as student1
-    And I click on "Subscribe to forum" "field"
+    And I unsubscribe from this forum
     Then I should see "Student One will NOT be notified of new posts in 'Test forum name'"
 
   @javascript
@@ -105,7 +105,7 @@ Feature: Forum subscription toggle in the forum action bar
     When I am on the "Test forum name" "forum activity" page logged in as student1
     Then "Subscribe to this discussion" "checkbox" should exist in the "Test post subject one" "table_row"
     And "Subscribe to this discussion" "checkbox" should exist in the "Test post subject two" "table_row"
-    When I click on "Subscribe to forum" "field"
+    When I subscribe to this forum
     Then "Unsubscribe from this discussion" "field" should exist in the "Test post subject one" "table_row"
     And "Unsubscribe from this discussion" "field" should exist in the "Test post subject two" "table_row"
 
@@ -125,7 +125,7 @@ Feature: Forum subscription toggle in the forum action bar
     When I am on the "Test forum name" "forum activity" page logged in as student1
     Then "Subscribe to this discussion" "checkbox" should exist in the "Test post subject one" "table_row"
     And "Subscribe to this discussion" "checkbox" should exist in the "Test post subject two" "table_row"
-    When I click on "Subscribe to forum" "field"
+    When I subscribe to this forum
     And "Unsubscribe from this discussion" "field" should exist in the "Test post subject one" "table_row"
     And "Unsubscribe from this discussion" "field" should exist in the "Test post subject two" "table_row"
     When I click on "Unsubscribe from this discussion" "field" in the "Test post subject one" "table_row"
@@ -148,6 +148,6 @@ Feature: Forum subscription toggle in the forum action bar
     When I am on the "Test forum name" "forum activity" page logged in as student1
     Then "Unsubscribe from this discussion" "checkbox" should exist in the "Test post subject one" "table_row"
     And "Unsubscribe from this discussion" "checkbox" should exist in the "Test post subject two" "table_row"
-    When I click on "Subscribe to forum" "field"
+    When I unsubscribe from this forum
     Then "Subscribe to this discussion" "checkbox" should exist in the "Test post subject one" "table_row"
     And "Subscribe to this discussion" "checkbox" should exist in the "Test post subject two" "table_row"

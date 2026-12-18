@@ -49,8 +49,8 @@ Feature: A user can control their own subscription preferences for a forum
     And I press "Save and return to course"
     When I am on the "Test forum name" "forum activity" page logged in as student1
     Then I should see "Subscribe to forum"
-    And I click on "Subscribe to forum" "field"
-    And the field "Subscribe to forum" matches value "1"
+    And I subscribe to this forum
+    And I can unsubscribe from this forum
     And I am on the "Course 1" "course > activities > forum" page
     And "Unsubscribe from forum" "field" should exist in the "Test forum name" "table_row"
 
@@ -60,8 +60,8 @@ Feature: A user can control their own subscription preferences for a forum
       | Subscription mode | Auto subscription |
     And I press "Save and return to course"
     When I am on the "Test forum name" "forum activity" page logged in as student1
-    And I should see "Subscribe to forum"
-    And I click on "Subscribe to forum" "field"
-    And the field "Subscribe to forum" matches value "0"
+    And I should see "Subscribed to forum"
+    And I unsubscribe from this forum
+    And I can subscribe to this forum
     And I am on the "Course 1" "course > activities > forum" page
     And "Subscribe to forum" "field" should exist in the "Test forum name" "table_row"

@@ -30,13 +30,13 @@ Feature: Each person posts one discussion forum type
     When I am on the "Forum 1" "forum activity" page logged in as student3
     # Only 1 discussion can be added to forum.
     And I should see "This forum allows each person to start one discussion topic."
-    And I click on "Add discussion topic" "link"
+    And I open the add discussion topic form
     And I set the following fields to these values:
       | Subject | student3 discussion |
       | Message | posted by student3  |
     And I press "Post to forum"
     # Confirm 2nd discussion topic cannot be added.
-    Then "Add discussion topic" "link" should not exist
+    Then "Add discussion topic" "button" should not exist
     # Confirm user can reply to other posts.
     And I click on "student1 discussion" "link"
     And I click on "Reply" "link"

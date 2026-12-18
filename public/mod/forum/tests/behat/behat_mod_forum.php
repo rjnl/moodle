@@ -313,7 +313,7 @@ class behat_mod_forum extends behat_base {
      * @Given /^I can subscribe to this forum$/
      */
     public function i_can_subscribe_to_this_forum() {
-        $this->execute('behat_forms::the_field_matches_value', [get_string('subscribe', 'mod_forum'), '0']);
+        $this->execute('behat_general::should_exist', [get_string('subscribe', 'mod_forum'), 'button']);
     }
 
     /**
@@ -322,7 +322,7 @@ class behat_mod_forum extends behat_base {
      * @Given /^I can unsubscribe from this forum$/
      */
     public function i_can_unsubscribe_from_this_forum() {
-        $this->execute('behat_forms::the_field_matches_value', [get_string('subscribe', 'mod_forum'), '1']);
+        $this->execute('behat_general::should_exist', [get_string('subscribedtothisforum', 'mod_forum'), 'button']);
     }
 
     /**
@@ -331,7 +331,7 @@ class behat_mod_forum extends behat_base {
      * @Given /^I subscribe to this forum$/
      */
     public function i_subscribe_to_this_forum() {
-        $this->execute('behat_general::i_click_on', [get_string('subscribe', 'mod_forum'), 'field']);
+        $this->execute('behat_forms::press_button', [get_string('subscribe', 'mod_forum')]);
     }
 
     /**
@@ -340,7 +340,20 @@ class behat_mod_forum extends behat_base {
      * @Given /^I unsubscribe from this forum$/
      */
     public function i_unsubscribe_from_this_forum() {
-        $this->i_subscribe_to_this_forum();
+        $this->execute('behat_forms::press_button', [get_string('subscribedtothisforum', 'mod_forum')]);
+    }
+
+    /**
+     * Opens the inline form to add a discussion topic.
+     *
+     * Without JavaScript the inline form is already in the page, so there is nothing to open.
+     *
+     * @Given /^I open the add discussion topic form$/
+     */
+    public function i_open_the_add_discussion_topic_form(): void {
+        if ($this->running_javascript()) {
+            $this->execute('behat_forms::press_button', get_string('addanewdiscussion', 'forum'));
+        }
     }
 
     /**
@@ -491,7 +504,7 @@ class behat_mod_forum extends behat_base {
     protected function add_new_discussion($forumname, TableNode $table, $buttonstr) {
         // Navigate to forum.
         $this->execute('behat_navigation::i_am_on_page_instance', [$this->escape($forumname), 'forum activity']);
-        $this->execute('behat_general::click_link', $buttonstr);
+        $this->i_open_the_add_discussion_topic_form();
         $this->execute('behat_forms::press_button', get_string('showadvancededitor'));
 
         $this->fill_new_discussion_form($table);
@@ -510,7 +523,7 @@ class behat_mod_forum extends behat_base {
     protected function add_new_discussion_inline($forumname, TableNode $table, $buttonstr) {
         // Navigate to forum.
         $this->execute('behat_navigation::i_am_on_page_instance', [$this->escape($forumname), 'forum activity']);
-        $this->execute('behat_general::click_link', $buttonstr);
+        $this->i_open_the_add_discussion_topic_form();
         $this->fill_new_discussion_form($table);
     }
 

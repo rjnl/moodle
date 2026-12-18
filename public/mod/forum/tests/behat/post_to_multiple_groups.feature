@@ -84,7 +84,7 @@ Feature: A user with access to multiple groups should be able to post a copy of 
 
   Scenario: Teacher is unable to post a copy of a message to all groups in a no group forum
     Given I am on the "No group forum" "forum activity" page logged in as teacher1
-    When I click on "Add discussion topic" "link"
+    When I open the add discussion topic form
     Then I should not see "Post a copy to all groups"
 
   Scenario: Posts to all groups that have groupings should only display within the grouping and not to other groups
@@ -104,5 +104,5 @@ Feature: A user with access to multiple groups should be able to post a copy of 
     Given I log in as "teacher1"
     And I am on "Course 1" course homepage
     And I follow "Separate group forum"
-    When I click on "Add discussion topic" "link"
+    When I open the add discussion topic form
     Then "Post a copy to all groups" "field" should exist

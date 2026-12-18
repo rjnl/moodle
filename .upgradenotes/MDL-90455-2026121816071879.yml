@@ -1,0 +1,21 @@
+issueNumber: MDL-90455
+notes:
+  mod_forum:
+    - message: >-
+        The forum action bar controls have new markup. For users who can post,
+        the `mod_forum/forum_new_discussion_actionbar` template renders "Add
+        discussion topic" as a design system `<button>` (the React component
+        `mod_forum/actionbar/AddDiscussionButton`) instead of a link. Guests who
+        can self-enrol still get a link. In `mod_forum/forum_actionbar`, the two
+        controls share one `navitem` (`mod_forum-actionbar__actions`), so they
+        always wrap onto a new row together, and "Subscribe to forum" is now a
+        button (the React component
+        `mod_forum/actionbar/SubscribeToggle`) that replaces the `core/toggle`
+        checkbox. Its text, which is also its accessible name, switches between
+        "Subscribe to forum" and "Subscribed to forum" (new string
+        `subscribedtothisforum`). Behat steps should use `I open the add
+        discussion topic form`, `I subscribe to this forum`, `I unsubscribe from
+        this forum`, `I can subscribe to this forum` and `I can unsubscribe from
+        this forum` instead of `"Add discussion topic" "link"` and
+        `"Subscribe to forum" "field"`.
+      type: changed

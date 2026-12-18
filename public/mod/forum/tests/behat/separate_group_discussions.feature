@@ -80,7 +80,7 @@ Feature: Posting to all groups in a separate group discussion is restricted to u
 
   Scenario: Teacher with accessallgroups can select any group when posting
     Given I am on the "Standard forum name" "forum activity" page logged in as teacher1
-    When I click on "Add discussion topic" "link"
+    When I open the add discussion topic form
     And I click on "Advanced" "button"
     Then the "Group" select box should contain "All participants"
     And the "Group" select box should contain "Group A"
@@ -92,7 +92,7 @@ Feature: Posting to all groups in a separate group discussion is restricted to u
   Scenario: Teacher with accessallgroups can post in groups they are a member of
     Given I am on the "Standard forum name" "forum activity" page logged in as teacher1
     And I select "Group A" from the "Separate groups" singleselect
-    When I click on "Add discussion topic" "link"
+    When I open the add discussion topic form
     And I click on "Advanced" "button"
     Then I should see "Post a copy to all groups"
     And I set the following fields to these values:
@@ -121,7 +121,7 @@ Feature: Posting to all groups in a separate group discussion is restricted to u
   Scenario: Teacher with accessallgroups can post in groups they are not a member of
     Given I am on the "Standard forum name" "forum activity" page logged in as teacher1
     And I select "Group A" from the "Separate groups" singleselect
-    When I click on "Add discussion topic" "link"
+    When I open the add discussion topic form
     And I click on "Advanced" "button"
     Then I should see "Post a copy to all groups"
     And I set the following fields to these values:
@@ -149,7 +149,7 @@ Feature: Posting to all groups in a separate group discussion is restricted to u
 
   Scenario: Teacher with accessallgroups can post to all groups
     Given I am on the "Standard forum name" "forum activity" page logged in as teacher1
-    When I click on "Add discussion topic" "link"
+    When I open the add discussion topic form
     And I click on "Advanced" "button"
     And I set the following fields to these values:
       | Subject                   | Teacher 1 -> Post to all  |
@@ -176,7 +176,7 @@ Feature: Posting to all groups in a separate group discussion is restricted to u
   Scenario: Students in one group can only post in their group
     When I am on the "Standard forum name" "forum activity" page logged in as student1
     Then I should see "Group A"
-    And I click on "Add discussion topic" "link"
+    And I open the add discussion topic form
     And I should see "Group A"
     And I should not see "Group B"
     And I should not see "Group C"
@@ -206,7 +206,7 @@ Feature: Posting to all groups in a separate group discussion is restricted to u
   Scenario: Students in multiple group can post in all of their group individually
     When I am on the "Standard forum name" "forum activity" page logged in as student2
     And I select "Group A" from the "Separate groups" singleselect
-    And I click on "Add discussion topic" "link"
+    And I open the add discussion topic form
     And I click on "Advanced" "button"
     And the "Group" select box should not contain "All participants"
     And the "Group" select box should contain "Group A"
@@ -227,7 +227,7 @@ Feature: Posting to all groups in a separate group discussion is restricted to u
     And I should not see "Student -> B"
     # Now try posting in Group A (starting at Group B)
     And I select "Group B" from the "Separate groups" singleselect
-    And I click on "Add discussion topic" "link"
+    And I open the add discussion topic form
     And I click on "Advanced" "button"
     And the "Group" select box should not contain "All participants"
     And the "Group" select box should contain "Group A"
@@ -249,7 +249,7 @@ Feature: Posting to all groups in a separate group discussion is restricted to u
 
   Scenario: Teacher in all groups but without accessallgroups can only post in their groups
     Given I am on the "Standard forum name" "forum activity" page logged in as noneditor1
-    When I click on "Add discussion topic" "link"
+    When I open the add discussion topic form
     And I click on "Advanced" "button"
     Then the "Group" select box should not contain "All participants"
     And the "Group" select box should contain "Group A"
@@ -258,7 +258,7 @@ Feature: Posting to all groups in a separate group discussion is restricted to u
 
   Scenario: Teacher in some groups and without accessallgroups can only post in their groups
     Given I am on the "Standard forum name" "forum activity" page logged in as noneditor1
-    When I click on "Add discussion topic" "link"
+    When I open the add discussion topic form
     And I click on "Advanced" "button"
     Then the "Group" select box should not contain "All participants"
     And the "Group" select box should contain "Group A"

@@ -12,7 +12,7 @@ Feature: Focus lock in modal popups
       | activity | name       | course | idnumber |
       | forum    | Test forum | C1     | forum1   |
     And I am on the "forum1" "Activity" page logged in as "admin"
-    And I follow "Add discussion topic"
+    And I open the add discussion topic form
     And I click on "Image" "button"
 
   @javascript

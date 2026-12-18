@@ -19,7 +19,7 @@ Feature: A teacher or admin can view breadcrumbs in the reply, delete, split, ed
 
   Scenario: A teacher views add discussion topics advanced page
     Given I am on the "Test forum name" "forum activity" page logged in as teacher
-    And I click on "Add discussion topic" "link"
+    And I open the add discussion topic form
     When I click on "Advanced" "button"
     And I should see "Add discussion topic"
     Then I should see "Add discussion topic" in the ".breadcrumb" "css_element"

@@ -44,7 +44,7 @@ Feature: A user can control their own subscription preferences for a discussion
     And I can subscribe to this forum
     And "Unsubscribe from this discussion" "checkbox" should exist in the "Test post subject one" "table_row"
     And "Subscribe to this discussion" "checkbox" should exist in the "Test post subject two" "table_row"
-    And I click on "Subscribe to forum" "field"
+    And I subscribe to this forum
     And I can unsubscribe from this forum
     And "Unsubscribe from this discussion" "field" should exist in the "Test post subject one" "table_row"
     And "Unsubscribe from this discussion" "field" should exist in the "Test post subject two" "table_row"
@@ -183,8 +183,8 @@ Feature: A user can control their own subscription preferences for a discussion
       | user     | course | role    |
       | student2 | C1     | student |
     When I am on the "Test forum name" "forum activity" page logged in as student2
-    And I should see "Subscribe to forum"
-    And the field "Subscribe to forum" matches value "1"
+    And I should see "Subscribed to forum"
+    And I can unsubscribe from this forum
     And I reply "Test post subject one" post from "Test forum name" forum with:
       | Subject                 | Reply 1 to discussion 1               |
       | Message                 | Discussion contents 1, second message |

@@ -47,7 +47,7 @@ Feature: Edited forum posts handle tags correctly
       | OT2  | 1          |
       | OT3  | 1          |
     And I am on the "Test forum name" "forum activity" page logged in as teacher1
-    And I click on "Add discussion topic" "link"
+    And I open the add discussion topic form
     And I click on "Advanced" "button"
     And I expand all fieldsets
     And I open the autocomplete suggestions list

@@ -35,7 +35,7 @@ Feature: Display the course linear navigation in the forum pages
   Scenario: As a student I should see the course linear navigation in forum pages that allow it
     Given I am on the "Forum1" "forum activity" page logged in as "student"
     Then the course linear navigation should be visible
-    But I click on "Add discussion topic" "link"
+    But I open the add discussion topic form
     And the course linear navigation should be visible
     And I click on "Advanced" "button"
     And the course linear navigation should not be visible
@@ -82,7 +82,7 @@ Feature: Display the course linear navigation in the forum pages
     And the course linear navigation should not be visible
     # Add a discussion to trigger the subscription created event.
     And I am on the "Forum1" "forum activity" page
-    And I click on "Add discussion topic" "link"
+    And I open the add discussion topic form
     And I set the following fields to these values:
       | Subject | student3 discussion |
       | Message | posted by student3  |

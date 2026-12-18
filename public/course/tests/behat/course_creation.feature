@@ -21,7 +21,7 @@ Feature: Managers can create courses
     And I am on "Course 1" course homepage with editing mode on
     And I add the "Latest announcements" block
     And I am on the Announcements "forum activity" page
-    And "Add discussion topic" "link" should exist
+    And "Add discussion topic" "button" should exist
     And I navigate to "Subscriptions" in current page administration
     And I should see "Forced subscription"
     And I log out
