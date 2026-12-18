@@ -66,14 +66,14 @@
         <div class="navitem">
             {{> mod_forum/quick_search_form }}
         </div>
-        <div class="navitem">
+        {{! Subscribe and Add discussion topic are one group, so they always wrap onto a new row together. }}
+        <div class="navitem mod_forum-actionbar__actions">
             {{{newdiscussionbtn}}}
-        </div>
-        <div class="ms-sm-auto navitem">
             {{#subscribetoggle}}
                 {{#react}}
                 {
                     "component": "@moodle/lms/mod_forum/actionbar/SubscribeToggle",
+                    "class": "mod_forum-actionbar__subscribe",
                     "props": {{{reactprops}}}
                 }
                 <button type="button" id="{{id}}" class="mod_forum-subscribe-toggle{{#checked}} mod_forum-subscribe-toggle--subscribed{{/checked}}" {{!

@@ -445,6 +445,66 @@ span.unread {
     margin: 0;
 }
 
+/*
+ * Subscribe and Add discussion topic are one group, which moves onto a new row as a whole: Subscribe at the start,
+ * Add at the end. When the two cannot share a row, the group wraps in reverse, so Add fills the row above Subscribe.
+ */
+.mod_forum-actionbar__actions {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    align-items: center;
+    gap: var(--mds-spacing-lg);
+}
+
+/* Subscribe takes the free space, so Add keeps its own width at the end edge, or fills a row of its own. */
+.mod_forum-actionbar__subscribe {
+    flex-grow: 9999;
+}
+
+.mod_forum-actionbar__actions > .mod_forum-adddiscussion {
+    flex-grow: 1;
+    order: 1;
+}
+
+.mod_forum-actionbar__actions .mod_forum-adddiscussion .mds-btn {
+    width: 100%;
+    justify-content: center;
+}
+
+@media (min-width: 576px) {
+    .tertiary-navigation.mod_forum-actionbar > .d-flex {
+        gap: var(--mds-spacing-lg);
+        align-items: center;
+        /* Boost's tertiary navigation spacing, which the items' own margins gave before. */
+        margin-bottom: 25px;
+    }
+
+    .tertiary-navigation.mod_forum-actionbar > .d-flex > .navitem {
+        margin: 0;
+    }
+
+    /* The search takes the free space; the group grows only when it has a row of its own. */
+    .tertiary-navigation.mod_forum-actionbar > .d-flex > .navitem:first-child {
+        flex-grow: 9999;
+    }
+
+    .mod_forum-actionbar__actions {
+        flex-grow: 1;
+    }
+
+    /* A user who cannot post or subscribe gets an empty group, which would add a gap. */
+    .tertiary-navigation.mod_forum-actionbar > .d-flex > .navitem:not(:has(*)) {
+        display: none;
+    }
+}
+
+/* Narrow screens: one control per row. */
+@media (max-width: 575.98px) {
+    .mod_forum-actionbar__actions > * {
+        flex-basis: 100%;
+    }
+}
+
 /* Subscribe to forum: a bell, following the design system FavouriteButton, and the subscription text. */
 .mod_forum-subscribe-toggle {
     display: inline-flex;
