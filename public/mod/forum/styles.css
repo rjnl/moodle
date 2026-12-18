@@ -439,3 +439,8 @@ span.unread {
         display: none;
     }
 }
+
+/* Add discussion topic: the design system button already spaces its icon, so drop Moodle's icon margin. */
+.mod_forum-adddiscussion .icon {
+    margin: 0;
+}

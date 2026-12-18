@@ -1,4 +1,8 @@
 {
+  "actionbar/AddDiscussionButton": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
   "discussionlist/components/DiscussionCard": {
     "eject": "risky",
     "wrap": "risky"

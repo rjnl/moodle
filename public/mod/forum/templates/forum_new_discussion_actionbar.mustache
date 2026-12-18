@@ -17,6 +17,8 @@
 {{!
     @template mod_forum/forum_new_discussion_actionbar
     Add button to create a new discussion in the forum activity.
+    Users who can post get the design system Button (mod_forum/actionbar/AddDiscussionButton), which opens
+    the inline form. Self-enrolling guests get a link to post.php.
     Classes required for JS:
     * none
     Data attributes required for JS:
@@ -43,14 +45,26 @@
 }}
 
 {{#forum.capabilities.create}}
-    <a class="btn btn-primary" data-bs-toggle="collapse" href="#collapseAddForm">
-        {{#str}}addanewdiscussion, forum{{/str}}
-    </a>
+    {{#react}}
+    {
+        "component": "@moodle/lms/mod_forum/actionbar/AddDiscussionButton",
+        "class": "mod_forum-adddiscussion",
+        "props": {
+            "label": {{#quote}}{{#str}}addanewdiscussion, forum{{/str}}{{/quote}},
+            "icon": {{#quote}}{{#pix}}t/add, core{{/pix}}{{/quote}},
+            "targetId": "collapseAddForm"
+        }
+    }
+    <button type="button" class="mds-btn btn btn-primary mds-btn--size-lg" data-bs-toggle="collapse" {{!
+        }}data-bs-target="#collapseAddForm" aria-controls="collapseAddForm" aria-expanded="false">{{!
+        }}<i aria-hidden="true">{{#pix}}t/add, core{{/pix}}</i>{{#str}}addanewdiscussion, forum{{/str}}</button>
+    {{/react}}
 {{/forum.capabilities.create}}
 {{^forum.capabilities.create}}
     {{#forum.capabilities.selfenrol}}
-        <a class="btn btn-primary" href="{{forum.urls.create}}">
-            {{#str}}addanewdiscussion, forum{{/str}}
-        </a>
+        <div class="mod_forum-adddiscussion">{{!
+            }}<a class="mds-btn btn btn-primary mds-btn--size-lg" href="{{forum.urls.create}}">{{!
+            }}<i aria-hidden="true">{{#pix}}t/add, core{{/pix}}</i>{{#str}}addanewdiscussion, forum{{/str}}</a>{{!
+        }}</div>
     {{/forum.capabilities.selfenrol}}
 {{/forum.capabilities.create}}
