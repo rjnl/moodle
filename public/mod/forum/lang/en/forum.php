@@ -682,6 +682,7 @@ $string['subplugintype_forumreport'] = 'Forum report';
 $string['subplugintype_forumreport_plural'] = 'Forum reports';
 $string['subscribe'] = 'Subscribe to forum';
 $string['subscribedtoforum'] = 'Subscribed to {$a}';
+$string['subscribedtothisforum'] = 'Subscribed to forum';
 $string['subscribetoforum'] = 'Subscribe to forum {$a}';
 $string['subscribediscussion'] = 'Subscribe to this discussion';
 $string['subscribeall'] = 'Subscribe everyone to this forum';

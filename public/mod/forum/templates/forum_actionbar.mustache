@@ -44,8 +44,20 @@
           }]
          },
         "newdiscussionbtn": "<button type='button' class='mds-btn btn btn-primary mds-btn--size-lg'>Add discussion topic</button>",
-        "subscribetoforum": "http://localhost/moodle/mod/forum/subscribe.php?id=7&sesskey=abcd&returnurl=http//localhost/moodle/mod/forum/view.php?id=4",
-        "unsubscribefromforum": "http://localhost/moodle/mod/forum/subscribe.php?id=7&sesskey=abcd&returnurl=http//localhost/moodle/mod/forum/view.php?id=4"
+        "subscribetoggle": {
+            "id": "forum-subscription-toggle-7",
+            "checked": false,
+            "label": "Subscribe to forum",
+            "extraattributes": [
+                {"name": "data-type", "value": "forum-subscription-toggle"},
+                {"name": "data-action", "value": "toggle"},
+                {"name": "data-forumid", "value": "7"},
+                {"name": "data-forumname", "value": "Forum test"},
+                {"name": "data-username", "value": "Sam Student"},
+                {"name": "data-targetstate", "value": "1"}
+            ],
+            "reactprops": "{\"id\":\"forum-subscription-toggle-7\",\"label\":\"Subscribe to forum\",\"subscribed\":false,\"forumId\":7,\"forumName\":\"Forum test\",\"userName\":\"Sam Student\"}"
+        }
     }
 }}
 
@@ -59,15 +71,17 @@
         </div>
         <div class="ms-sm-auto navitem">
             {{#subscribetoggle}}
-                {{>core/toggle}}
+                {{#react}}
+                {
+                    "component": "@moodle/lms/mod_forum/actionbar/SubscribeToggle",
+                    "props": {{{reactprops}}}
+                }
+                <button type="button" id="{{id}}" class="mod_forum-subscribe-toggle{{#checked}} mod_forum-subscribe-toggle--subscribed{{/checked}}" {{!
+                    }}{{#extraattributes}}{{name}}="{{value}}" {{/extraattributes}}>{{!
+                    }}<span class="mod_forum-subscribe-toggle__bell" aria-hidden="true"><span class="mod_forum-subscribe-toggle__icon"></span></span>{{!
+                    }}<span class="mod_forum-subscribe-toggle__label">{{label}}</span></button>
+                {{/react}}
             {{/subscribetoggle}}
         </div>
     </div>
 </div>
-{{#js}}
-    require(['mod_forum/forum_overview_toggle'], function(ForumSubscriptionToggle) {
-        {{#subscribetoggle}}
-            ForumSubscriptionToggle.init('#{{id}}', false);
-        {{/subscribetoggle}}
-    });
-{{/js}}

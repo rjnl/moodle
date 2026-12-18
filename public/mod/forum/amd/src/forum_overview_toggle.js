@@ -34,7 +34,9 @@ import Repository from 'mod_forum/repository';
  * @param {Boolean} changeLabel Whether to update the visible label text
  */
 function registerEventListeners(toggleElement, changeLabel = true) {
-    toggleElement.addEventListener('change', () => {
+    // The forum action bar uses a button; the course overview uses checkboxes.
+    const eventType = toggleElement.tagName === 'BUTTON' ? 'click' : 'change';
+    toggleElement.addEventListener(eventType, () => {
         if (toggleElement.dataset.type === 'forum-subscription-toggle') {
             subscriptionToggleClickHandler(toggleElement, changeLabel);
         }
@@ -68,7 +70,10 @@ async function subscriptionToggleClickHandler(toggleElement, changeLabel = true)
         // failing WCAG SC 2.5.3 Label in Name.
         let labelKey = '';
         let ariaLabelKey = '';
-        if (changeLabel) {
+        if (toggleElement.tagName === 'BUTTON') {
+            // The button's visible text is its accessible name, so it changes the text and sets no aria-label.
+            labelKey = newTargetState ? 'subscribedtothisforum' : 'subscribe';
+        } else if (changeLabel) {
             labelKey = newTargetState ? 'unsubscribe' : 'subscribe';
             ariaLabelKey = newTargetState ? 'unsubscribefromforum' : 'subscribetoforum';
         }
@@ -147,10 +152,16 @@ async function trackToggleClickHanldler(toggleElement) {
  */
 async function updateSwitchState(toggleElement, newTargetState, stringKey, ariaLabelStringKey, forumName) {
     toggleElement.dataset.targetstate = newTargetState ? 0 : 1;
+    const isButton = toggleElement.tagName === 'BUTTON';
+    if (isButton) {
+        toggleElement.classList.toggle('mod_forum-subscribe-toggle--subscribed', newTargetState);
+    }
     if (stringKey) {
         const string = await getString(stringKey, 'mod_forum');
         const labelSelector = `label[for="${toggleElement.id}"] span`;
-        const label = toggleElement.closest('td')?.querySelector(labelSelector) || document.querySelector(labelSelector);
+        const label = isButton
+            ? toggleElement.querySelector('.mod_forum-subscribe-toggle__label')
+            : toggleElement.closest('td')?.querySelector(labelSelector) || document.querySelector(labelSelector);
         if (label) {
             label.textContent = string;
         }

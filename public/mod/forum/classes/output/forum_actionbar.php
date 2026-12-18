@@ -117,10 +117,10 @@ class forum_actionbar implements renderable, templatable {
             (!($this->forum->get_subscription_mode() === FORUM_DISALLOWSUBSCRIBE) || $canmanage);
         if ($cansubscribe) {
             $subscribed = \mod_forum\subscriptions::is_subscribed($USER->id, $forumobject);
-            $label = get_string('subscribe', 'mod_forum');
-            // No aria-label here: the toggle's own <label> already gives it an accessible name that is
-            // consistent for sighted and screen reader users, and the checked state conveys subscription
-            // status (WCAG SC 2.5.3 Label in Name).
+            $id = 'forum-subscription-toggle-' . $forumobject->id;
+            $label = get_string($subscribed ? 'subscribedtothisforum' : 'subscribe', 'mod_forum');
+            // The button's visible text is its accessible name and names the subscription state, so there is
+            // no aria-label or aria-pressed (WCAG SC 2.5.3 Label in Name).
             $extraattributes = [
                 ['name' => 'data-type', 'value' => 'forum-subscription-toggle'],
                 ['name' => 'data-action', 'value' => 'toggle'],
@@ -131,11 +131,18 @@ class forum_actionbar implements renderable, templatable {
             ];
 
             $data['subscribetoggle'] = [
-                'id' => 'forum-subscription-toggle-' . $forumobject->id,
+                'id' => $id,
                 'checked' => $subscribed,
                 'extraattributes' => $extraattributes,
                 'label' => $label,
-                'extraclasses' => 'd-flex flex-row-reverse align-items-center gap-6',
+                'reactprops' => json_encode([
+                    'id' => $id,
+                    'label' => $label,
+                    'subscribed' => $subscribed,
+                    'forumId' => (int) $forumobject->id,
+                    'forumName' => $forumobject->name,
+                    'userName' => fullname($USER),
+                ]),
             ];
         }
         return $data;

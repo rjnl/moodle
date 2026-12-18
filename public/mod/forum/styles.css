@@ -444,3 +444,67 @@ span.unread {
 .mod_forum-adddiscussion .icon {
     margin: 0;
 }
+
+/* Subscribe to forum: a bell, following the design system FavouriteButton, and the subscription text. */
+.mod_forum-subscribe-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--mds-spacing-xs);
+    padding: 0;
+    border: 0;
+    border-radius: var(--mds-border-radius-pill);
+    background: none;
+    color: var(--mds-text-subtle);
+    font-size: var(--mds-font-size-paragraph-default);
+}
+
+.mod_forum-subscribe-toggle:hover {
+    color: var(--mds-text-link-primary-hover);
+}
+
+.mod_forum-subscribe-toggle:focus-visible {
+    outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+    outline-offset: var(--mds-spacing-offset);
+}
+
+.mod_forum-subscribe-toggle__bell {
+    display: inline-flex;
+    padding: var(--mds-spacing-xs);
+    border-radius: var(--mds-border-radius-pill);
+    background-color: var(--mds-bg-surface-default);
+}
+
+.mod_forum-subscribe-toggle:hover .mod_forum-subscribe-toggle__bell {
+    background-color: var(--mds-bg-surface-subtle);
+}
+
+.mod_forum-subscribe-toggle:active .mod_forum-subscribe-toggle__bell {
+    background-color: var(--mds-bg-surface-strong);
+}
+
+.mod_forum-subscribe-toggle__icon {
+    display: block;
+    width: var(--mds-icons-xs);
+    height: var(--mds-icons-xs);
+    color: var(--mds-text-subtle);
+    background-color: currentColor;
+    mask: url('[[pix:mod_forum|i/notsubscribed]]') center / contain no-repeat;
+    -webkit-mask: url('[[pix:mod_forum|i/notsubscribed]]') center / contain no-repeat;
+}
+
+.mod_forum-subscribe-toggle--subscribed .mod_forum-subscribe-toggle__icon {
+    color: var(--mds-text-link-primary-default);
+    mask-image: url('[[pix:mod_forum|i/subscribed]]');
+    -webkit-mask-image: url('[[pix:mod_forum|i/subscribed]]');
+}
+
+.mod_forum-subscribe-toggle--subscribed:hover .mod_forum-subscribe-toggle__icon {
+    color: var(--mds-text-link-primary-hover);
+}
+
+@media (forced-colors: active) {
+    .mod_forum-subscribe-toggle__icon {
+        background-color: ButtonText;
+        forced-color-adjust: none;
+    }
+}
