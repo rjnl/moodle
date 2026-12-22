@@ -1,3 +1,10 @@
+/* The hidden -1 input sits between the legend and the answers, so Bootstrap's
+   `legend + *` clear no longer reaches .answer. Match only that markup, not an
+   .answer class in authored content. */
+.que.multichoice .ablock > legend + input[type="hidden"] + .answer {
+    clear: both;
+}
+
 .que.multichoice .answer div.r0,
 .que.multichoice .answer div.r1 {
     display: flex;
