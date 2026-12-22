@@ -167,6 +167,7 @@ abstract class qtype_multichoice_renderer_base extends qtype_with_combined_feedb
             // Send the cleared choice (-1) when no radio is checked. It comes before the radios, so a
             // checked radio is sent after it and wins, as with the hidden 0 before each checkbox. It
             // is a hidden input, not a radio, so it never becomes a tab stop in the answer group.
+            // It sits between the legend and .answer, so styles.css clears the legend float on .answer.
             $result .= html_writer::empty_tag('input', [
                 'type' => 'hidden',
                 'name' => $this->get_input_name($qa, -1),
